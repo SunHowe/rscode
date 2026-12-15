@@ -74,6 +74,7 @@ Every file of `native/crates` that has `unsafe` code, with what it calls and the
 | `app/src/workbench/menubar.rs` | `NSMenuItem` with a selector | The selectors are ones AppKit answers. Main thread. |
 | `app/src/workbench/process_explorer.rs` | libc `kill`, `sysconf` | The pid is a row of the process list. |
 | `app/src/workbench/terminal_quick_fix.rs` | libc `kill` | The pid is a field of digits from `lsof`, never 0 or negative (`capture_pid`). |
+| `exthost/src/bin/exthost-curl-probe.rs` | `GetConsoleWindow` | The process's console state, read before any console handle is used. |
 | `exthost/src/main_thread_secret_state/windows.rs` | Credential Manager | Credentials that the system allocates are freed once with `CredFree`. |
 | `exthost/src/pipe.rs` | Named pipes with overlapped I/O | A buffer and its `OVERLAPPED` outlive the operation: the function returns only after the operation ends. |
 | `exthost/src/request/macos.rs` | NSURLSession, CFNetwork proxies and PAC, GSS | Copy-rule objects are released once. The PAC callback writes into a slot that outlives its run loop. |
